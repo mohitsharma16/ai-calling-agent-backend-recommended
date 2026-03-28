@@ -1,0 +1,54 @@
+C:\Users\mohit\Downloads\ai-calling-agent-backend\ai-calling-agent-backend-recommended\.venv\Lib\site-packages\pydantic\_internal\_config.py:383: UserWarning: Valid config keys have changed in V2:
+* 'orm_mode' has been renamed to 'from_attributes'
+  warnings.warn(message, UserWarning)
+Google Cloud STT not available, using mock STT service
+Google Cloud TTS not available, using mock TTS service
+INFO:     Started server process [1572]
+INFO:     Waiting for application startup.
+INFO:app.main:Starting College AI Agent Backend...
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("faqs")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("call_logs")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("call_interactions")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:PRAGMA main.table_info("college_info")
+INFO:sqlalchemy.engine.Engine:[raw sql] ()
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT sql FROM sqlite_master WHERE type='table' AND name='faqs'
+INFO:sqlalchemy.engine.Engine:[generated in 0.00047s] ()
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:app.main:Database initialized
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+INFO:sqlalchemy.engine.Engine:[generated in 0.00070s] ('admission', 'en')
+INFO:sqlalchemy.engine.Engine:SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+INFO:sqlalchemy.engine.Engine:[cached since 0.00321s ago] ('fees', 'en')
+INFO:sqlalchemy.engine.Engine:SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+INFO:sqlalchemy.engine.Engine:[cached since 0.004798s ago] ('timings', 'en')
+INFO:sqlalchemy.engine.Engine:SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+INFO:sqlalchemy.engine.Engine:[cached since 0.006356s ago] ('location', 'en')
+INFO:sqlalchemy.engine.Engine:SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+INFO:sqlalchemy.engine.Engine:[cached since 0.008061s ago] ('courses', 'en')
+INFO:sqlalchemy.engine.Engine:COMMIT
+INFO:app.main:Default FAQs initialized
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:sqlalchemy.engine.Engine:BEGIN (implicit)
+INFO:sqlalchemy.engine.Engine:SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.is_active = 1 ORDER BY faqs.intent
+INFO:sqlalchemy.engine.Engine:[generated in 0.00046s] ()
+INFO:sqlalchemy.engine.Engine:ROLLBACK

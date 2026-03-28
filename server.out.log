@@ -1,0 +1,45 @@
+2026-03-08 15:08:35,088 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-08 15:08:35,089 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("faqs")
+2026-03-08 15:08:35,089 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-08 15:08:35,091 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("call_logs")
+2026-03-08 15:08:35,091 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-08 15:08:35,092 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("call_interactions")
+2026-03-08 15:08:35,093 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-08 15:08:35,093 INFO sqlalchemy.engine.Engine PRAGMA main.table_info("college_info")
+2026-03-08 15:08:35,094 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-03-08 15:08:35,095 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-08 15:08:35,096 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-08 15:08:35,096 INFO sqlalchemy.engine.Engine SELECT sql FROM sqlite_master WHERE type='table' AND name='faqs'
+2026-03-08 15:08:35,097 INFO sqlalchemy.engine.Engine [generated in 0.00047s] ()
+2026-03-08 15:08:35,098 INFO sqlalchemy.engine.Engine COMMIT
+2026-03-08 15:08:35,099 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-08 15:08:35,104 INFO sqlalchemy.engine.Engine SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+2026-03-08 15:08:35,105 INFO sqlalchemy.engine.Engine [generated in 0.00070s] ('admission', 'en')
+2026-03-08 15:08:35,107 INFO sqlalchemy.engine.Engine SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+2026-03-08 15:08:35,107 INFO sqlalchemy.engine.Engine [cached since 0.00321s ago] ('fees', 'en')
+2026-03-08 15:08:35,108 INFO sqlalchemy.engine.Engine SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+2026-03-08 15:08:35,109 INFO sqlalchemy.engine.Engine [cached since 0.004798s ago] ('timings', 'en')
+2026-03-08 15:08:35,110 INFO sqlalchemy.engine.Engine SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+2026-03-08 15:08:35,110 INFO sqlalchemy.engine.Engine [cached since 0.006356s ago] ('location', 'en')
+2026-03-08 15:08:35,111 INFO sqlalchemy.engine.Engine SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.intent = ? AND faqs.language = ?
+2026-03-08 15:08:35,112 INFO sqlalchemy.engine.Engine [cached since 0.008061s ago] ('courses', 'en')
+2026-03-08 15:08:35,113 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     127.0.0.1:59761 - "GET /faqs/ HTTP/1.1" 401 Unauthorized
+2026-03-08 15:08:39,177 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-03-08 15:08:39,178 INFO sqlalchemy.engine.Engine SELECT faqs.id, faqs.intent, faqs.question, faqs.answer, faqs.language, faqs.is_active, faqs.keywords, faqs.created_at, faqs.updated_at 
+FROM faqs 
+WHERE faqs.is_active = 1 ORDER BY faqs.intent
+2026-03-08 15:08:39,178 INFO sqlalchemy.engine.Engine [generated in 0.00046s] ()
+INFO:     127.0.0.1:59761 - "GET /faqs/ HTTP/1.1" 200 OK
+2026-03-08 15:08:39,180 INFO sqlalchemy.engine.Engine ROLLBACK
+INFO:     127.0.0.1:59761 - "POST /voice/incoming HTTP/1.1" 403 Forbidden

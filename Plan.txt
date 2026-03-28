@@ -1,0 +1,61 @@
+Revised Plan: Exotel Instead of Plivo
+How Exotel Works (Key Differences from Twilio)
+Exotel uses ExoML (their XML format) which is structurally similar to TwiML but with different tag names. More importantly, Exotel handles calls differently in one critical way:
+Twilio flow: Caller → Twilio → your webhook → you return XML → Twilio speaks it
+Exotel flow: Same! Caller → Exotel → your webhook → you return ExoML → Exotel speaks it
+So the architecture is identical, just different XML tags and different field names in the webhook POST body.
+
+ExoML vs TwiML — Tag Comparison
+PurposeTwilio TwiMLExotel ExoMLSpeak text<Say><Say> ✅ sameGather speech/digits<Gather input="speech"><Record> then callbackTransfer/dial<Dial><Number><Dial><Number> ✅ sameHangup<Hangup><Hangup> ✅ samePlay audio<Play><Play> ✅ sameRoot element<Response><Response> ✅ same
+The biggest difference: Exotel doesn't have real-time speech-to-text inside a gather tag. Instead, it records the caller's voice and sends you the recording URL via a callback webhook. Your backend then calls Google STT on that recording. Your existing stt.py already handles this pattern — so it still works.
+
+Exotel Webhook Fields (What They POST to You)
+When a call comes in, Exotel POSTs these fields — slightly different names from Twilio:
+Twilio fieldExotel fieldCallSidCallSid ✅ sameFromFrom ✅ sameToTo ✅ sameCallStatusStatusSpeechResult❌ doesn't exist — use recording URLRecordingUrlRecordingUrl ✅ sameCallDurationDuration
+
+Files That Change (Exotel version)
+FileChange.env / .env.templateSwap Twilio vars → Exotel varsconfig.pySwap Twilio fields → Exotel fieldstwilio_service.pyFull rewrite → telephony_service.pyvoice.pyField name updates + import swapmain.pyImport update onlysimulate.pyImport update only (if needed)
+Everything else — nlu.py, stt.py, tts.py, models.py, schemas.py, db.py, faqs.py, call_logs.py — zero changes.
+
+Exotel Console Setup Steps
+Since you already have an account and virtual number, just do these:
+Step 1 — Create an Exotel App
+Exotel Dashboard → Apps → Create New App → give it a name like "CollegeAIAgent"
+Step 2 — Set the webhook URLs in the app
+
+When a call comes in (Answer URL): POST https://yourdomain.com/voice/incoming
+When call ends (Status Callback): POST https://yourdomain.com/voice/status
+When recording is ready (Recording URL): POST https://yourdomain.com/voice/process
+
+Step 3 — Assign your virtual number to the app
+Numbers → your virtual number → assign to "CollegeAIAgent" app
+Step 4 — Expose your backend
+ngrok http 8000 for dev, or deploy to Railway/Render for production. Update BASE_URL in .env.
+Step 5 — Get your Exotel credentials
+Dashboard → Settings → API Credentials. You need:
+
+Account SID (looks like: your_account_sid)
+API Key
+API Token
+Your Exotel subdomain (format: your_sid.api.exotel.com)
+
+
+The Call Flow With Exotel (Step by Step)
+1. Caller dials your +91 virtual number
+2. Exotel POST → /voice/incoming
+   your backend returns ExoML: <Say> greeting + <Record> to capture voice
+3. Caller speaks their question
+4. Exotel records it, then POST → /voice/process with RecordingUrl
+   your backend downloads recording → Google STT → NLU → FAQ lookup
+5a. If answer found → return ExoML <Say> answer + <Record> for follow-up
+5b. If no answer → return ExoML <Dial> to transfer to staff number
+6. Call ends → Exotel POST → /voice/status
+   your backend updates call log + sends SMS summary to college admin
+
+Now share your code files and I'll write the exact replacements. Best order to share:
+
+twilio_service.py — biggest rewrite
+voice.py — field name changes
+config.py — credential fields
+.env.template — variable names
+main.py and simulate.py — likely minor
